@@ -68,7 +68,7 @@ If other instruction files exist (Copilot, IDE rules, contributor docs) and conf
 
 ### Settings
 
-- For new projects, use one `settings.py`. Existing projects do not need a settings refactor. Use a separate settings file for GitHub CI only when necessary.
+- For new projects, use one `settings.py`. Do not import or inherit settings from a base settings file. Existing projects do not need a settings refactor. Use a separate settings file for GitHub CI only when necessary.
 - Hardcode fixed, non-secret values. Load secrets and values that differ between local, development, and production from each environment's dotenv file.
 - Keep settings to dotenv loading and simple assignments. Read required values directly, as in `FOO = os.environ['FOO']`, so a missing variable raises `KeyError`. For JSON values, use `FOO = json.loads(os.environ['FOO'])`. Put validation and other logic elsewhere.
 - Group related settings under a short comment such as `## email settings`. Leave a blank line between groups.
