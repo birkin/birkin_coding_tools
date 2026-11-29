@@ -66,6 +66,19 @@ If other instruction files exist (Copilot, IDE rules, contributor docs) and conf
 - Do not define functions inside other functions.
 - Favor clarity and explicitness over cleverness.
 
+### Settings
+
+- For new projects, use one `settings.py`. Existing projects do not need a settings refactor. Use a separate settings file for GitHub CI only when necessary.
+- Hardcode fixed, non-secret values. Load secrets and values that differ between local, development, and production from each environment's dotenv file.
+- Keep settings to dotenv loading and simple assignments. Read required values directly, as in `FOO = os.environ['FOO']`, so a missing variable raises `KeyError`. For JSON values, use `FOO = json.loads(os.environ['FOO'])`. Put validation and other logic elsewhere.
+- Group related settings under a short comment such as `## email settings`. Leave a blank line between groups.
+- In Django, list standard Django settings first and application settings second. Use these 50-character headers in that order.
+
+  ```python
+  ## standard django settings ----------------------
+  ## application settings --------------------------
+  ```
+
 ### Logging
 
 - When adding a log statement, when possible, format variable values as a label, followed by a comma and a space, with the value enclosed in double backticks.
